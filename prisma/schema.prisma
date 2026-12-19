@@ -16,7 +16,7 @@ model User{
   id String @id @default(uuid())
   name String
   email String @unique
-  invoices Invoice[] @realation(UserInvoices)
+  invoices Invoice[] @relation("UserInvoices")
 }
 
 model Invoice{
@@ -26,21 +26,21 @@ model Invoice{
   issuerAdress String @default ("")
   clientName String @default ("")
   clientAdress String @default("")
-  invoiceDate String @default ("")
-  dueDate String @default @default("")
+  invoiceDate String @default("")
+  dueDate String @default("")
   vatActive Boolean @default(false) 
   vatRate Float @default(20)
   status Int @default(1)
-  lines InvoiceLine[] @realation("invoiceLines")
+  lines InvoiceLine[] @relation("InvoiceLines")
   userId String
-  createdById User @realation("UserInvooces", fields:[userId], references:[id])
+  createdById User @relation("UserInvoices", fields:[userId], references:[id])
 }
 
 model InvoiceLine{
-  id String @id @default(uuid)
-  description String @id @default(uuid())
+  id String @id @default(uuid())
+  description String @default(uuid())
   quantity Int @default(0)
   unitPrice Float @default(0)
   invoiceId String?
-  invoice Invoice? @realation("invoiceLines", fields:[invoiceId], references:[id], onDelee:Cascade)
+  invoice Invoice? @relation("InvoiceLines", fields:[invoiceId], references:[id], onDelete:Cascade)
   }
